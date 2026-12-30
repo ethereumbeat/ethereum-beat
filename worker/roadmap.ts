@@ -30,7 +30,7 @@ export interface RoadmapUpgrade {
   name: string;
   codename: string | null;
   status: string;
-  /** upgrade | horizon — horizon is un-dated long-range research (migration 008) */
+  /** upgrade | horizon | pq — horizon is un-dated long-range research (migration 008); pq is the PQAI rail (CH 08) */
   category: string | null;
   sort: number;
   target_label: string | null;
@@ -54,7 +54,9 @@ export interface RoadmapSnapshot {
  *  each with its EIP tokens. */
 export async function buildRoadmapSnapshot(db: D1Database): Promise<RoadmapSnapshot> {
   const upgrades = (
-    await db.prepare('SELECT * FROM roadmap_upgrades ORDER BY sort').all<Omit<RoadmapUpgrade, 'eips'>>()
+    await db
+      // category 'pq' rows belong to the PQAI rail (CH 08, worker/pqai.ts)
+      .prepare("SELECT * FROM roadmap_upgrades WHERE category IS NULL OR category <> 'pq' ORDER BY sort").all<Omit<RoadmapUpgrade, 'eips'>>()
   ).results;
   const eips = (
     await db.prepare('SELECT * FROM roadmap_eips ORDER BY upgrade_id, sort').all<RoadmapEip & { upgrade_id: string }>()

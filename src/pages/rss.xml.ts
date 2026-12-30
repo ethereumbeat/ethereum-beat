@@ -97,7 +97,8 @@ export const GET: APIRoute = (ctx) =>
         await DB.prepare(
           `SELECT id, name, status, category, target_label, summary, significance,
                   source_url, activation_date, updated_at
-             FROM roadmap_upgrades ORDER BY sort`,
+             FROM roadmap_upgrades
+            WHERE category IS NULL OR category <> 'pq' ORDER BY sort`,
         ).all<UpgradeRow>()
       ).results;
     } catch {

@@ -18,3 +18,10 @@ SELECT
   (abs(random()) % 900) + 50 + seq.n * 1.0
 FROM metric_meta mm, seq
 WHERE date('2025-06-01', '+' || seq.n || ' days') <= date('now');
+
+
+-- PQAI (CH 08): the random walk above breaks two of its metrics. The registered
+-- share is 0 by definition, and the agent total must be large enough that the
+-- audits exercise the clamp on that numeral.
+UPDATE metrics SET value = 0 WHERE metric_key = 'pq_registered_share';
+UPDATE metrics SET value = value + 1000000 WHERE metric_key IN ('ai_8004_agents', 'pq_bls_validators');
