@@ -168,3 +168,59 @@ export async function fetchLatestBlock(): Promise<BlockStats | null> {
   }
   return null;
 }
+
+/** one JSON-RPC call through the same fallback chain; null when all fail */
+async function call<T>(method: string, params: unknown[], timeoutMs = 6000): Promise<T | null> {
+  for (let i = 0; i < RPC_ENDPOINTS.length; i++) {
+    const idx = (preferred + i) % RPC_ENDPOINTS.length;
+    try {
+      const res = await fetch(RPC_ENDPOINTS[idx]!, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = (await res.json()) as { result?: T | null };
+      if (json.result === undefined || json.result === null) throw new Error('empty result');
+      preferred = idx;
+      return json.result;
+    } catch {
+      // next endpoint
+    }
+  }
+  return null;
+}
+
+/** EIP-7702 authorization_list entries in one block. Needs full transaction
+ *  objects, which the shared per-slot poll does not fetch. */
+export async function fetchAuthorizationCount(n: number): Promise<number | null> {
+  const block = await call<{ transactions?: { type?: string; authorizationList?: unknown[] }[] }>(
+    'eth_getBlockByNumber',
+    [`0x${n.toString(16)}`, true],
+  );
+  if (!block?.transactions) return null;
+  return block.transactions.reduce((sum, t) => sum + (t.type === '0x4' ? (t.authorizationList?.length ?? 0) : 0), 0);
+}
+
+/** matching log count per block over [from, to]; quiet blocks are simply absent */
+export async function fetchLogCounts(
+  address: string[],
+  topic: string,
+  from: number,
+  to: number,
+): Promise<Map<number, number> | null> {
+  const logs = await call<{ blockNumber: string }[]>('eth_getLogs', [
+    { address, topics: [topic], fromBlock: `0x${from.toString(16)}`, toBlock: `0x${to.toString(16)}` },
+  ]);
+  if (!logs) return null;
+  const out = new Map<number, number>();
+  for (const l of logs) out.set(Number(l.blockNumber), (out.get(Number(l.blockNumber)) ?? 0) + 1);
+  return out;
+}
+
+/** true / false when a node answers, null when none does */
+export async function hasCode(address: string): Promise<boolean | null> {
+  const code = await call<string>('eth_getCode', [address, 'latest']);
+  return code === null ? null : code !== '0x';
+}
