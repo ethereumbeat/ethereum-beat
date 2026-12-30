@@ -67,6 +67,15 @@ const CHANNELS: { path: string; slug: string; queries: string[] }[] = [
       "How much of Ethereum's onchain activity happens on layer 2s?",
     ],
   },
+  {
+    path: '/pqai',
+    slug: 'pqai',
+    queries: [
+      'How ready is Ethereum for quantum computers?',
+      'Which post-quantum EIPs are being tracked, and what is their status?',
+      'How many AI agent identities are registered on Ethereum?',
+    ],
+  },
 ];
 
 export const GET: APIRoute = ({ locals }) => {

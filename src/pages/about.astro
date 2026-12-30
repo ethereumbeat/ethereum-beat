@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ExplainChip from '../components/ExplainChip';
 import CropsWordmark from '../components/CropsWordmark.astro';
 import SectionHeader from '../components/SectionHeader';
-import { creditSources } from '../lib/sources';
+import { creditSources, PQAI_SOURCES } from '../lib/sources';
 import { routeMeta, siteOrigin } from '../lib/site';
 import { buildSnapshot, SNAPSHOT_KEY, type Snapshot } from '../../worker/snapshot.ts';
 
@@ -34,7 +34,7 @@ const aboutJsonLd = {
   '@type': 'WebPage',
   name: routeMeta('/about').title,
   url: `${origin}/about`,
-  citation: creditSources(snapshot).map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
+  citation: [...creditSources(snapshot), ...PQAI_SOURCES].map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
 };
 ---
 
@@ -132,12 +132,18 @@ const aboutJsonLd = {
         growthepie (CC BY 4.0) · Beacon API · ultrasound.money · DefiLlama · ethernodes · PublicNode · dRPC · 1RPC ·
         Natural Earth · Forkcast · strawmap.org
       </p>
+      <p class="mono-label max-w-lg text-[color:var(--ink-soft)]">
+        PQAI:{' '}
+        {PQAI_SOURCES.map((s, i) => (
+          <>{i > 0 && ' · '}<a class="underline text-[color:var(--ink)]" href={s.url} target="_blank" rel="noopener">{s.name}</a></>
+        ))}
+      </p>
       <ExplainChip
         client:load
         title="Sources & licences"
         text={[
           'growthepie provides activity, fees, blobs and value-secured series under CC BY 4.0, attribution required and given. Finality and participation come from the standard Beacon API; staking from ultrasound.money; real-world assets from DefiLlama; node geography from ethernodes, baked with a visible date stamp.',
-          'Live blocks and the mempool stream ride PublicNode, dRPC and 1RPC. Map geometry is public-domain Natural Earth. The ROADMAP channel reads Forkcast’s structured upgrade data, with strawmap.org for the long-range view. A daily collector stores the series; if a source breaks, its metric quietly leaves the rotation.',
+          'Live blocks and the mempool stream ride PublicNode, dRPC and 1RPC. Map geometry is public-domain Natural Earth. The ROADMAP channel reads Forkcast’s structured upgrade data, with strawmap.org for the long-range view. The PQAI channel counts ERC-8004 registrations from the contracts themselves, reads EIP statuses from ethereum/EIPs, and follows pq.ethereum.org, strawmap.org and leanroadmap.org for the post-quantum plan. A daily collector stores the series; if a source breaks, its metric quietly leaves the rotation.',
         ]}
       />
     </section>

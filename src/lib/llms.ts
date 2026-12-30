@@ -1,6 +1,6 @@
 import { ROUTES, SITE_NAME, SITE_TAGLINE } from './site';
 import { licenseFor, LIVE_SOURCES } from './sources';
-import { CATEGORY_LABELS } from './metrics';
+import { CATEGORY_LABELS, cropsCategory } from './metrics';
 
 /**
  * /llms.txt and /llms-full.txt (spec §18.7), generated from the metric
@@ -44,6 +44,8 @@ export function buildLlmsText(origin: string, rows: MetaRow[], full: boolean): s
     '- What is happening in the mempool, and what is the current base fee?',
     '- How active are Ethereum L2s versus L1?',
     '- What network upgrades are coming, and what do they change?',
+    '- How ready is Ethereum for quantum computers? Which post-quantum EIPs exist, and at what status?',
+    '- How many AI agent identities are registered on Ethereum (ERC-8004)?',
     '',
     `How to call it: GET ${origin}/api/snapshot for every current metric in one`,
     `JSON document (keys, values, freshness via \`is_stale\`), then GET`,
@@ -76,6 +78,7 @@ export function buildLlmsText(origin: string, rows: MetaRow[], full: boolean): s
     `- \`GET ${origin}/api/metric/{key}?range=d|w|m|q|y\` — one metric's series and metadata. Shape: \`{ meta, range, points: [{ date, value }] }\`. Ranges: d = last 30 days, w = 26 weeks, m = 24 months, q = 12 quarters, y = full history by year.`,
     `- \`GET ${origin}/api/layers\` — the per-chain activity board behind the LAYERS channel.`,
     `- \`GET ${origin}/api/roadmap\` — the ROADMAP channel: upcoming Ethereum network upgrades in plain language, each with target window (dates slip — see \`date_locked\`), included/candidate EIPs and the CROPS properties advanced. Non-financial; machine fields from Forkcast, summaries editorial.`,
+    `- \`GET ${origin}/api/pqai\` — the PQAI channel's text data: the post-quantum rail (targets, not locked), the tracked EIPs with their current status, and sourced threat figures. Its numbers are ordinary metrics (\`pq_*\`, \`ai_8004_*\`); agent counts are registered identities, not proof of working agents.`,
     `- \`GET ${origin}/api.json\` — a machine-readable manifest of these endpoints (params, shapes, cache, licence), generated from the metric registry.`,
     '',
     'All responses set `access-control-allow-origin: *`.',
@@ -114,7 +117,7 @@ export function buildLlmsText(origin: string, rows: MetaRow[], full: boolean): s
       push(
         `- \`${m.metric_key}\` — ${m.label} (unit: ${m.unit || 'count'}; aggregation: ${m.agg_mode}${m.featured ? '; featured' : ''})`,
         `  ${m.description}`,
-        `  CROPS: ${CATEGORY_LABELS[m.category] ?? m.category} · Source: ${m.source_name} <${m.source_url}> · Licence: ${licenseFor(m.source_name, m.source_url)} · API: ${origin}/api/metric/${m.metric_key}`,
+        `  CROPS: ${CATEGORY_LABELS[cropsCategory(m)] ?? m.category} · Source: ${m.source_name} <${m.source_url}> · Licence: ${licenseFor(m.source_name, m.source_url)} · API: ${origin}/api/metric/${m.metric_key}`,
       );
     }
     push('');

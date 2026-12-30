@@ -5,7 +5,7 @@ import { siteOrigin, ROUTES } from '../lib/site';
 export const prerender = false;
 
 /**
- * sitemap.xml (spec §18.8): the seven channels plus every /pulse/[metric]
+ * sitemap.xml (spec §18.8): every channel in ROUTES plus every /pulse/[metric]
  * page from the metric registry. (/digest/* joins here when it exists.)
  */
 export const GET: APIRoute = (ctx) =>

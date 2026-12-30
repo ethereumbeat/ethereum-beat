@@ -10,6 +10,7 @@
  * is intentionally excluded.
  */
 import { routeMeta, SITE_NAME, SITE_TAGLINE } from './site';
+import { PQAI_SOURCES } from './sources';
 
 /**
  * Content paths that answer to Accept: text/markdown. `/` (the BEAT stage) is
@@ -26,6 +27,7 @@ export const MARKDOWN_PATHS = [
   '/finality',
   '/layers',
   '/roadmap',
+  '/pqai',
   '/privacy',
   '/developers',
 ] as const;
@@ -74,6 +76,26 @@ const CROPS_BLOCK = [
   '',
   'Privacy is part of the CROPS mandate. Ethereum Beat does not currently include a measured privacy indicator.',
 ].join('\n');
+
+/** /pqai: what its numbers are, and are not, plus its own sources */
+function pqaiBlock(origin: string): string[] {
+  return [
+    '## What is measured',
+    '',
+    '- `pq_bls_validators`: active validators, all of which sign with BLS today (S).',
+    '- `pq_registered_share`: share with a registered post-quantum key. Zero: no mainnet registry exists yet (S).',
+    '- `ai_8004_agents`, `ai_8004_new`, `ai_8004_feedback`: ERC-8004 identities and reputation events on mainnet (O).',
+    '',
+    'Agent counts are registered identities, not proof of working agents.',
+    'EIP-7702 and ERC-4337 counters are computed in the browser and have no API series.',
+    '',
+    `The post-quantum rail (targets, not locked), EIP tracker and sourced threat figures: ${origin}/api/pqai`,
+    '',
+    '## Channel sources',
+    '',
+    ...PQAI_SOURCES.map((s) => `- ${s.name}: ${s.url}`),
+  ];
+}
 
 function footer(origin: string): string[] {
   return ['---', `${SITE_NAME} · ${origin}/ · ${SITE_TAGLINE}`, ''];
@@ -151,6 +173,7 @@ export function markdownFor(path: string, origin: string): string | null {
   const meta = routeMeta(normalized);
   const parts: string[] = [`# ${SITE_NAME} — ${meta.channel}`, '', `> ${meta.oneLine}`, '', meta.description, ''];
 
+  if (normalized === '/pqai') parts.push(...pqaiBlock(origin), '');
   if (normalized === '/about') parts.push(CROPS_BLOCK, '');
   else parts.push(`This is a live, interactive view (${origin}${normalized}). The underlying numbers are available as JSON below.`, '');
 

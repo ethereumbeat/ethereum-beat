@@ -174,8 +174,12 @@ octahedron glyph `⬡`, which does a lub-dub pulse on every slot.
 ## Components
 
 - **Channel** — a full-screen view: a giant watermark numeral + a docked section
-  header, on `paper` with `ink` text. Seven of them (beat · nodes · blobs · flow
-  · finality · layers · roadmap), switched by number keys or the command bar.
+  header, on `paper` with `ink` text. Eight of them (beat · nodes · blobs · flow
+  · finality · layers · roadmap · pqai), switched by number keys or the command bar.
+- **Band** — the PQAI channel's unit: a 1px `ink` rule, a lowercase grotesk title
+  and one CROPS badge, then content. Its meter is a 1px track with an `accent`
+  scan passing over it (static under reduced motion). Large counts use `clamp()`
+  and hold their own `minmax(0, …)` grid track.
 - **Ticker** — a fixed-width live readout in the margins; values change through
   one frame of scrambled hex, never with layout shift. `data` face for the
   value, a grotesk label beside it.
