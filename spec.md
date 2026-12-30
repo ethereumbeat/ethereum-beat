@@ -1675,3 +1675,116 @@ B. MODAL HELPER-TEXT CASING UNIFIED. The site's rule holds — instrument LABELS
    labels, not prose.
 
 Gates: clean `npm run build`; audit-contrast/meta/csp green. Commit and push.
+
+## 38. Pass 27: PQAI channel (CH 08)
+
+> The brief as given. Where a live primary source contradicted it at build time
+> (2026-12-30), the build follows the source; every such change is logged in
+> DECISIONS under "Pass 27".
+
+GOAL
+A new channel PQAI (key 8, route /pqai): post-quantum readiness and onchain AI
+agent identity, as protocol health. NON-FINANCIAL: no ETH-denominated or USD
+figures, no "ETH at risk", no x402/USDC volume, no market cap. CROPS tags: PQ
+metrics = S, ERC-8004 metrics = O. Four properties, never "Resilience".
+
+BUILD ORDER (punt items from the END, never skip from the start)
+
+1. SCHEMA + META
+   - db/migrations/009_pqai.sql (additive): table pq_eips(eip INTEGER PRIMARY
+     KEY, title TEXT, status TEXT, layer TEXT, summary TEXT, updated_at TEXT).
+     Mirror into db/schema.sql.
+   - db/pqai.sql seed: metric_meta rows for pq_bls_validators (agg last, source
+     "Beacon API (PublicNode)"), pq_registered_share (agg last, unit %,
+     computed), ai_8004_agents (agg last), ai_8004_new (agg sum),
+     ai_8004_feedback (agg sum), all featured=0, category 'pqai', source for
+     ai_* = "ERC-8004 registry (Ethereum mainnet)" with url
+     https://eips.ethereum.org/EIPS/eip-8004. Seed pq_eips with 7932, 8051,
+     8052, 8141, 8355, 8450, 8538 (hand-written one-line plain-language
+     summaries, editorial, never overwritten).
+   - Seed roadmap rows with category 'pq' for I* (PQ key registry), J* (PQ
+     signature precompiles), L* (PQ attestations + leanVM), M* (PQ aggregation +
+     PQ blobs), each "target, not locked", sourced pq.ethereum.org +
+     strawmap.org. Plus one devnet line: pq-devnet-2, live 8 Dec 2026, 65,536
+     validators, source leanroadmap.org.
+   - Header comment in the migration with the ⚠ MANUAL REMOTE STEP block
+     (migration, seed, KV bust of snapshot:latest then hit /api/snapshot), same
+     style as 008.
+
+2. COLLECTORS (worker/sources/, best-effort, never throw, report into
+   collector_runs)
+   - beacon.ts: add pq_bls_validators = active validator count;
+     pq_registered_share = 0 (constant, comment: flips when the I* registry
+     exists).
+   - new erc8004.ts: eth_getLogs on Identity Registry
+     0x8004A169FB4a3325136EB29fA0ceB6D2e539a432, ERC-721 Transfer with from =
+     0x0 (mints), from KV checkpoint pqai:8004:block to head-64, in 10,000-block
+     chunks, max 20 chunks per run. ai_8004_new = mints today; ai_8004_agents =
+     previous total + new. Reputation Registry
+     0x8004BAa17C55a88189AE136b182e5fdA19dE9b63: count all logs per day into
+     ai_8004_feedback. Verify both addresses with eth_getCode at startup; on
+     empty code, fail that source cleanly.
+   - new eips.ts: fetch
+     raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-{n}.md for each
+     pq_eips row, parse the status frontmatter, update status + updated_at only.
+     404 = log, keep the row.
+   - scripts/backfill-8004.ts + npm script backfill:8004: same logic from the
+     registry deployment block, writes daily rows, sets the KV checkpoint. Runs
+     locally against remote via wrangler.ci.toml.
+
+3. LIVE LAYER (client, 12s, existing RPC fallback chain in src/lib/rpc.ts)
+   - Rolling window of the last 64 blocks: count authorization_list entries on
+     type 0x04 txs (fetch full tx objects only if the existing block fetch
+     doesn't), and UserOperationEvent logs from EntryPoint v0.7
+     0x0000000071727De22E5E9d8BAf0edAc6f37da032 and v0.8
+     0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108 (verify v0.8 with eth_getCode;
+     drop it if empty). Cache per block; never refetch a counted block.
+
+4. UI: src/pages/pqai.astro + src/components/PqaiChannel.tsx
+   - Three bands, monochrome observatory language, 1px rules, Departure Mono for
+     numbers/EIP tokens, lowercase grotesk for labels, red as the only accent:
+     a. "migration meter": validators on BLS vs registered PQ keys (0%), as a 1px
+        bar with a procedural scan; live 7702 + 4337 counters underneath labelled
+        "accounts that can change how they sign".
+     b. "pq rail": I* J* L* M* from roadmap rows category 'pq', devnet line, EIP
+        tracker table (EIP, status, one-liner). "target, not locked" stated.
+     c. "agents on L1": ERC-8004 cumulative identities + daily sparkline +
+        feedback/day. Caption, verbatim: "registered identities, not proof of
+        working agents".
+   - Threat panel (static config src/data/pqai-threat.json, each figure with
+     source + year): GRI 2025 CRQC within 10 years 28 to 49%; NIST FIPS
+     203/204/205 final Aug 2024, FIPS 206 draft; Google Quantum AI Mar 2026
+     estimate of ~1,200 logical qubits for 256-bit ECC.
+   - Never fully still; reduced-motion gated.
+
+5. WIRING
+   - CommandBar key 8 PQAI, site.ts channel list + description, 404 list,
+     sitemap, llms.txt / llms-full.txt, agent-markdown, api.json, RSS if channels
+     are enumerated.
+   - sources.ts: PQAI_SOURCES = ERC-8004 (eips.ethereum.org/EIPS/eip-8004),
+     ethereum/EIPs, pq.ethereum.org, strawmap.org, leanroadmap.org, NIST CSRC,
+     Global Risk Institute, growthepie (CC BY 4.0, for the slop caveat). Render on
+     /pqai and /about.
+   - /methodology: PQAI section incl. the exclusions (ETH-denominated exposure,
+     x402) and why.
+   - DECISIONS.md: log exclusions, deferred "exposed account share" (needs
+     full-state indexer), static threat panel, live-only 7702/4337.
+   - DESIGN.md and /design: add the channel.
+
+6. AUDITS
+   - Add /pqai to ROUTES in audit-contrast.mjs, audit-csp.mjs, audit-meta.mjs.
+     All JS nonce-gated, no inline handlers.
+   - Contrast fails: fix by bolding or lifting size, never by loosening
+     thresholds. Expect Linux Chromium to be stricter.
+   - Clamp large numbers (clamp() font sizing, reserved grid tracks) so the agent
+     count can't overflow into axis labels.
+
+DONE WHEN
+- npm run build clean, verify passes.
+- PR description ends with the ⚠ manual steps: remote migration 009, seed
+  db/pqai.sql, delete KV snapshot:latest then hit /api/snapshot, run npm run
+  backfill:8004.
+
+Pre-push ritual: git status, git diff, gitleaks, grep wrangler.toml for IDs.
+Never touch the committed wrangler.toml; remote ops use the gitignored
+wrangler.ci.toml. Commit per completed item, one PR.
