@@ -29,6 +29,10 @@ runs:
       run: npm run test:broadcast
       shell: bash
 
+    - name: PQAI collector tests
+      run: npm run test:pqai
+      shell: bash
+
     - name: Build
       run: npm run build
       shell: bash
