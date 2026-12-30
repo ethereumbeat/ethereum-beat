@@ -17,6 +17,7 @@ const channels = [
   { key: '5', label: 'FINALITY', href: '/finality' },
   { key: '6', label: 'LAYERS', href: '/layers' },
   { key: '7', label: 'ROADMAP', href: '/roadmap' },
+  { key: '8', label: 'PQAI', href: '/pqai' },
   { key: 'A', label: 'ABOUT', href: '/about' },
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -104,7 +105,7 @@ const actions: { keys: string[]; glyph: string; label: string; homeOnly?: boolea
   {
     actions.map((c) => (
       <button
-        class:list={['cmd-chip', c.homeOnly && path !== '/' ? 'hidden sm:inline-flex' : '']}
+        class="cmd-chip"
         data-keys={c.keys.join('|')}
         aria-label={`${c.label} (key ${c.glyph})`}
         aria-disabled={c.homeOnly && path !== '/' ? 'true' : undefined}

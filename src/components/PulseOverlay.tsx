@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { Point, Range } from '../lib/aggregate';
 import { kpiValue } from '../lib/format';
-import { CATEGORY_LABELS, categoryIndex } from '../lib/metrics';
+import { CATEGORY_LABELS, categoryIndex, cropsCategory } from '../lib/metrics';
 import { pulseMeta } from '../lib/site';
 import { pulseDataset } from '../lib/dataset';
 import { principleFor } from '../lib/values';
@@ -258,7 +258,7 @@ export default function PulseOverlay({
             {/* principle line + CROPS badge */}
             {principle && (
               <div className="hud-principle mt-6 flex items-center gap-3">
-                <CropsBadge category={metric.category} context={metric.label} />
+                <CropsBadge category={cropsCategory(metric)} context={metric.label} />
                 <span className="font-display text-xs uppercase tracking-wide text-[color:var(--ink)] sm:text-sm">
                   {principle.title}
                 </span>

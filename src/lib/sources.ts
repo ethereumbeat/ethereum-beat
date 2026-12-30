@@ -30,6 +30,24 @@ export const ROADMAP_SOURCES: SourceRef[] = [
   { name: 'STRAWMAP', url: 'https://strawmap.org' },
 ];
 
+/**
+ * PQAI channel (CH 08) attributions, surfaced on /pqai and /about. Registry
+ * counts come straight from the ERC-8004 contracts; growthepie follows the same
+ * registries across chains and is credited as the cross-reference for reading
+ * raw registration counts with care.
+ */
+export const PQAI_SOURCES: SourceRef[] = [
+  { name: 'ERC-8004', url: 'https://eips.ethereum.org/EIPS/eip-8004' },
+  { name: 'ethereum/EIPs', url: 'https://github.com/ethereum/EIPs' },
+  { name: 'pq.ethereum.org', url: 'https://pq.ethereum.org' },
+  { name: 'strawmap.org', url: 'https://strawmap.org' },
+  { name: 'leanroadmap.org', url: 'https://leanroadmap.org' },
+  { name: 'NIST CSRC', url: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
+  { name: 'Global Risk Institute', url: 'https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/' },
+  { name: 'Google Quantum AI', url: 'https://eprint.iacr.org/2026/625' },
+  { name: 'growthepie (CC BY 4.0)', url: 'https://www.growthepie.com/quick-bites/eip-8004' },
+];
+
 /** licences of the underlying sources, for Dataset JSON-LD and llms.txt;
  *  sources without a published data licence fall back to their own URL
  *  (data under the source's terms) */
@@ -49,6 +67,7 @@ const SHORT: Record<string, string> = {
   DefiLlama: 'DEFILLAMA',
   'beaconcha.in': 'BEACONCHA.IN',
   'ethernodes.org': 'ETHERNODES',
+  'ERC-8004 registry (Ethereum mainnet)': 'ERC-8004',
 };
 
 export function creditSources(snapshot: Snapshot | null): SourceRef[] {

@@ -37,6 +37,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   openness: 'Open source & free',
   privacy: 'Privacy',
   security: 'Security',
+  pqai: 'Post-quantum & agents',
 };
 
 export const CATEGORY_ORDER = [
@@ -45,11 +46,20 @@ export const CATEGORY_ORDER = [
   'openness',
   'privacy',
   'security',
+  'pqai',
 ];
 
 export function categoryIndex(category: string): string {
   const i = CATEGORY_ORDER.indexOf(category);
   return `_${String(i >= 0 ? i + 1 : 0).padStart(2, '0')}`;
+}
+
+/** The CROPS property a metric demonstrates. Its category answers that directly,
+ *  except for the PQAI channel (CH 08), which spans two: post-quantum metrics are
+ *  evidence for S, the ERC-8004 agent registry for O. */
+export function cropsCategory(m: { metric_key: string; category: string }): string {
+  if (m.category !== 'pqai') return m.category;
+  return m.metric_key.startsWith('pq_') ? 'security' : 'openness';
 }
 
 export function featuredMetrics(snapshot: Snapshot): SnapshotMetric[] {
