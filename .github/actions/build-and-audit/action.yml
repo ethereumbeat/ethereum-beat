@@ -29,6 +29,10 @@ runs:
       run: npm run test:broadcast
       shell: bash
 
+    - name: PQAI collector tests
+      run: npm run test:pqai
+      shell: bash
+
     - name: Build
       run: npm run build
       shell: bash
@@ -44,6 +48,7 @@ runs:
       run: |
         npx wrangler d1 execute ethereum_beat --local --file db/schema.sql -y
         npx wrangler d1 execute ethereum_beat --local --file db/meta.sql -y
+        npx wrangler d1 execute ethereum_beat --local --file db/pqai.sql -y
         npx wrangler d1 execute ethereum_beat --local --file db/ci-seed.sql -y
         npx wrangler d1 execute ethereum_beat --local --file db/roadmap.sql -y
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { SnapshotMetric } from '../lib/metrics';
+import { cropsCategory } from '../lib/metrics';
 import { kpiValue } from '../lib/format';
 import Sparkline from './Sparkline';
 import CropsBadge from './CropsBadge';
@@ -93,7 +94,7 @@ export default function KpiCard({ metric, companionText, reducedMotion, onOpen }
           )}
         </div>
         <div className="mt-2 flex items-center justify-center gap-2">
-          <CropsBadge category={metric.category} context={metric.label} />
+          <CropsBadge category={cropsCategory(metric)} context={metric.label} />
           <span className="hidden sm:inline-flex">
             <Sparkline values={metric.spark} />
           </span>

@@ -8,6 +8,8 @@ export interface Source {
   name: string;
   /** Returns daily rows. Throwing is fine; the collector isolates failures. */
   fetchDaily(env: Env): Promise<Row[]>;
+  /** Runs after this source's rows are in D1; for state that must not get ahead of them. */
+  commit?(env: Env): Promise<void>;
 }
 
 /** fetch with a hard timeout, JSON-parsed. Every source goes through this. */

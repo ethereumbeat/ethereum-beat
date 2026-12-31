@@ -531,6 +531,11 @@ a {
 #command-bar .cmd-chip[aria-disabled='true'] {
   opacity: 0.55;
 }
+/* …and give way below 1536px, so eight channels plus SHARE, THEME and MANUAL
+   fit from 1280px without scrolling */
+@media (max-width: 1535px) {
+  #command-bar .cmd-chip[aria-disabled='true'] { display: none; }
+}
 #command-bar .live-dot {
   background: var(--bar-text);
 }
@@ -564,7 +569,7 @@ a {
 .cmd-chip kbd {
   font-family: inherit;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 800;
 }
 .cmd-chip:hover {
   border-color: var(--ink-soft);
@@ -2102,3 +2107,96 @@ dialog.rm-modal::backdrop { background: rgba(8, 8, 8, 0.62); }
   padding: 0.3rem 0.55rem; cursor: pointer;
 }
 .corner-close:hover { background: #ffffff; color: #c90500; }
+
+/* ── PQAI channel (CH 08): migration meter, pq rail, agents on L1 ────────────
+   1px rules, pixel face for numbers and EIP tokens, lowercase grotesk for
+   labels, red as the only accent. Large numerals are clamped and get a
+   track of their own, so a longer count can never push into its neighbour. */
+.pq-grid { display: grid; gap: 2.25rem 3rem; grid-template-columns: minmax(0, 1fr); padding-right: 0.5rem; }
+.pq-col { display: flex; flex-direction: column; gap: 2.25rem; min-width: 0; }
+@media (min-width: 1024px) {
+  .pq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .pq-wide { grid-column: 1 / -1; }
+}
+
+.pq-band { border-top: 1px solid var(--ink); padding-top: 0.75rem; min-width: 0; }
+.pq-band-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.75rem; margin-bottom: 1rem; }
+.pq-band-title { font-family: var(--font-grotesk); font-weight: 800; font-size: 1.25rem; line-height: 1.1; color: var(--ink); }
+.pq-band-sub { font-family: var(--font-grotesk); font-weight: 500; font-size: 0.875rem; color: var(--ink-soft); margin-right: auto; }
+
+.pq-num { font-family: var(--font-num); font-variant-numeric: tabular-nums; line-height: 1; color: var(--ink); white-space: nowrap; }
+.pq-num--lg { font-size: clamp(1.9rem, min(8.5vw, 6vh), 3.25rem); }
+.pq-num--md { font-size: clamp(1.5rem, 5vw, 2rem); }
+.pq-accent { color: var(--accent); }
+.pq-label { font-family: var(--font-grotesk); font-weight: 600; font-size: 0.875rem; line-height: 1.35; color: var(--ink); margin-top: 0.35rem; text-align: left; }
+.pq-label--strong { font-weight: 700; margin-top: 0; }
+.pq-text { font-family: var(--font-grotesk); font-weight: 500; font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); max-width: 40rem; }
+.pq-meta { font-family: var(--font-grotesk); font-weight: 600; font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); margin-top: 0.3rem; }
+.pq-caption { font-family: var(--font-grotesk); font-weight: 700; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); margin-top: 0.6rem; }
+.pq-token { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); white-space: nowrap; }
+.pq-band a, .pq-foot a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.pq-band a:hover, .pq-foot a:hover { color: var(--accent); }
+
+.pq-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+/* The count keeps the width it needs; the share beside it wraps instead. */
+.pq-pair--lead { grid-template-columns: auto minmax(0, 1fr); }
+.pq-pair-end { text-align: right; }
+.pq-pair-end .pq-label { text-align: right; }
+
+/* the meter: a 1px track, the registered share drawn on it, a scan passing over */
+.pq-meter { position: relative; height: 17px; margin-top: 0.9rem; overflow: hidden; }
+.pq-meter::before { content: ''; position: absolute; inset: 8px 0 auto; height: 1px; background: var(--ink); }
+.pq-meter-fill { position: absolute; left: 0; top: 7px; height: 3px; background: var(--accent); }
+.pq-scan { position: absolute; top: 0; left: 0; width: 1px; height: 100%; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .pq-scan { left: 0; width: 100%; background: linear-gradient(var(--accent), var(--accent)) left / 1px 100% no-repeat; animation: pq-scan 12s linear infinite; }
+  .pq-stop[data-status='planning'] .pq-stop-token::after,
+  .pq-stop[data-status='devnet'] .pq-stop-token::after { animation: rm-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes pq-scan { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+.pq-live-head { display: flex; align-items: center; gap: 0.6rem; margin: 1.5rem 0 0.9rem; }
+
+/* the rail: tokens hang on one vertical 1px line */
+.pq-rail { list-style: none; margin: 1rem 0 0; padding: 0; }
+.pq-stop { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); }
+.pq-stop-token { position: relative; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; color: var(--ink); }
+.pq-stop-token::after {
+  content: ''; position: absolute; right: -4px; top: 0.5rem; width: 7px; height: 7px;
+  background: var(--paper); border: 1px solid var(--ink);
+}
+.pq-stop[data-status='planning'] .pq-stop-token::after,
+.pq-stop[data-status='devnet'] .pq-stop-token::after { background: var(--accent); border-color: var(--accent); }
+.pq-stop-body { border-left: 1px solid var(--ink); padding: 0 0 1.1rem 1.1rem; }
+.pq-stop:last-child .pq-stop-body { padding-bottom: 0.25rem; }
+.pq-stop-title { font-family: var(--font-grotesk); font-weight: 700; font-size: 1rem; line-height: 1.4; color: var(--ink); }
+.pq-stop-target {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; margin-bottom: 0.25rem;
+  font-family: var(--font-grotesk); font-weight: 700; font-size: 0.875rem; color: var(--ink);
+}
+.pq-nolock { font-weight: 700; font-size: 0.8125rem; color: var(--accent); }
+.pq-devnet {
+  margin-top: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--hairline);
+  font-family: var(--font-grotesk); font-weight: 500; font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft);
+}
+
+.pq-eips { width: 100%; border-collapse: collapse; }
+@media (min-width: 1024px) {
+  .pq-eip-what { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 0 1.5rem; align-items: baseline; }
+  .pq-eip-what .pq-text { max-width: none; text-wrap: pretty; }
+}
+.pq-eips th { font-family: var(--font-grotesk); font-weight: 700; font-size: 0.8125rem; text-align: left; color: var(--ink); padding: 0.3rem 0.9rem 0.3rem 0; }
+.pq-eips td { vertical-align: top; padding: 0.55rem 0.9rem 0.55rem 0; border-top: 1px solid var(--hairline); }
+.pq-eips td:last-child, .pq-eips th:last-child { padding-right: 0; }
+.pq-eip-status { font-family: var(--font-grotesk); font-weight: 700; font-size: 0.875rem; color: var(--ink); white-space: nowrap; }
+.pq-eip-title { display: block; font-family: var(--font-grotesk); font-weight: 700; font-size: 0.9375rem; color: var(--ink); }
+
+/* the axis labels own a reserved track beside the plot */
+.pq-chart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.6rem; margin: 1.1rem 0; }
+.pq-chart svg { width: 100%; height: 72px; }
+.pq-chart figcaption { grid-column: 1 / -1; }
+.pq-axis { display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-family: var(--font-num); font-size: 1rem; line-height: 1; color: var(--ink); }
+
+.pq-threat { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.pq-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 0.75rem 0 1rem; border-top: 1px solid var(--hairline); }
+.pq-foot .pq-meta { flex: 1 1 24rem; }

@@ -186,6 +186,8 @@ Open CORS, edge-cached one hour:
 - `GET /api/metric/[key]?range=d|w|m|q|y` — aggregated series plus metadata.
 - `GET /api/roadmap` — upcoming network upgrades (plain-language, with target
   windows, EIPs and CROPS tags) behind the ROADMAP channel.
+- `GET /api/pqai` — the post-quantum rail, tracked EIP statuses and sourced
+  threat figures behind the PQAI channel (its numbers are in `/api/snapshot`).
 
 ## Live badges
 
@@ -220,6 +222,10 @@ Displayed data comes from third-party sources under their own terms:
 - **[Forkcast](https://forkcast.org)** — structured upgrade data behind the
   **ROADMAP** channel, with **[strawmap.org](https://strawmap.org)** for the
   long-range view.
+- **[ERC-8004](https://eips.ethereum.org/EIPS/eip-8004)** registry logs,
+  **[ethereum/EIPs](https://github.com/ethereum/EIPs)** statuses and
+  **[pq.ethereum.org](https://pq.ethereum.org)** — behind the **PQAI** channel,
+  whose full source list is `PQAI_SOURCES` in `src/lib/sources.ts`.
 
 Endpoint verification notes and every degradation decision live in
 [DECISIONS.md](DECISIONS.md).
@@ -245,6 +251,21 @@ wrangler d1 execute ethereum_beat --remote --file db/roadmap.sql
 No KV bust is required — `/roadmap` and `/api/roadmap` self-heal from D1 when
 `roadmap:latest` is missing. Bust it only to force an immediate refresh:
 `wrangler kv key delete --binding=SNAP roadmap:latest --remote`.
+
+## PQAI channel (CH 08)
+
+`/pqai` tracks post-quantum readiness and ERC-8004 agent identity. A new
+database needs `db/pqai.sql` after `db/meta.sql`; an existing one needs the
+steps in `db/migrations/009_pqai.sql`. Either way, load the registry history
+once:
+
+```sh
+npm run backfill:8004               # production, through wrangler.ci.toml
+npm run backfill:8004 -- --local    # local wrangler dev state
+```
+
+Until the backfill has run, the `erc-8004` collector reports itself as failed
+(it has no total to add to) and the agents band stays hidden.
 
 ## Community
 

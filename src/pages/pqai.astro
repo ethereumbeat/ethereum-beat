@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/SectionHeader';
+import PqaiChannel, { type PqaiData } from '../components/PqaiChannel';
+import { routeMeta, siteOrigin } from '../lib/site';
+import { PQAI_SOURCES } from '../lib/sources';
+import { loadPqaiBoard } from '../../worker/pqai.ts';
+import { buildSnapshot, SNAPSHOT_KEY, type Snapshot } from '../../worker/snapshot.ts';
+
+export const prerender = false;
+const rm = routeMeta('/pqai');
+
+const { DB, SNAP } = Astro.locals.runtime.env;
+let snapshot: Snapshot | null = null;
+try {
+  const raw = await SNAP.get(SNAPSHOT_KEY);
+  snapshot = raw ? (JSON.parse(raw) as Snapshot) : await buildSnapshot(DB);
+} catch {
+  snapshot = null;
+}
+const metric = (key: string) => {
+  const m = snapshot?.metrics.find((x) => x.metric_key === key);
+  return m ? { value: m.latest.value, date: m.latest.date, spark: m.spark } : null;
+};
+
+const data: PqaiData = {
+  ...(await loadPqaiBoard(DB)),
+  validators: metric('pq_bls_validators'),
+  registeredShare: metric('pq_registered_share'),
+  agents: metric('ai_8004_agents'),
+  newAgents: metric('ai_8004_new'),
+  feedback: metric('ai_8004_feedback'),
+};
+---
+
+<Layout title={rm.title} description={rm.description}>
+  <div class="channel-glyph" transition:name="channel-glyph" aria-hidden="true">8</div>
+  <div class="channel-dock" aria-hidden="true">
+    <SectionHeader index="08" title="pqai" subtitle="new keys, new actors" size="sm" />
+  </div>
+  <main class="mx-auto flex h-dvh max-w-6xl flex-col channel-body px-4 pt-10 lg:px-8">
+    <h1 class="sr-only">Post-quantum readiness and onchain agent identity on Ethereum</h1>
+    <div class="min-h-0 flex-1 overflow-y-auto" tabindex="0" role="region" aria-label="PQAI channel">
+      <PqaiChannel client:load data={data} sources={PQAI_SOURCES} origin={siteOrigin(Astro.locals.runtime.env)} />
+    </div>
+  </main>
+</Layout>

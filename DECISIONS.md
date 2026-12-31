@@ -2037,3 +2037,72 @@ can throw and break the collector.
   no throw, other channels unaffected. `astro check` 0 errors, build clean, and
   the deploy-config injection of all three `BLUESKY_*` vars was simulated and
   the result parsed as TOML.
+
+## PQAI channel, CH 08 (Pass 27, 2026-12-30)
+
+Post-quantum readiness and onchain agent identity, shown as protocol health
+(spec §38).
+
+**Where the brief and the live sources disagreed**
+
+- **The fork letters moved.** The brief put the key registry at I*, precompiles
+  at J*, attestations + leanVM at L*, aggregation + PQ blobs at M*. The
+  pq.ethereum.org plan (30 Dec 2026) and strawmap.org (14 Dec 2026) now put key
+  registration in Heze (EIP-8483), interim PQ Orbit attestations (EIP-8558) in
+  Izar, which is the fork formerly written I*, and frame transactions in Bogotá.
+  leanVM aggregation and PQ blobs have no date, and strawmap has no PQ item at J*
+  or L* and no M* column. The four requested rows stay; each one's second line
+  says where the plan puts it now, and every row reads "target, not locked".
+- **pq-devnet-2 is already history.** It launched on 8 Dec 2026 with 65,536
+  validators and pq-devnet-3 replaced it on 10 Dec; orb-devnet-1 has been live
+  since 28 Dec. The line says so. leanroadmap.org uses the same name for a
+  different network finished in January 2026, so pq.ethereum.org is the source.
+- **All seven tracked EIPs are Draft** as of 30 Dec 2026. The collector refreshes
+  status daily; a failed fetch or an unknown status keeps the last good row.
+- **FIPS 206 is still a draft**, so the threat panel says 3 final standards.
+
+**Deliberately left out**
+
+- ETH-denominated exposure and x402 payment volume: the channel is non-financial.
+- Exposed account share (accounts whose public key is already visible): it needs
+  a full-state indexer, which this stack does not have. Deferred.
+
+**Data**
+
+- **Validators on BLS** is the committee-size sum for one epoch × 32 slots, at
+  most 31 short of the exact count. The registered share is a constant 0 until a
+  mainnet key registry exists.
+- **ERC-8004 checkpoint** (`pqai:8004:block` in KV) holds JSON, not a bare block
+  number: block, day, that day's running counts and the total. It is written
+  after the D1 upsert, so a crash replays the same range into the same absolute
+  values instead of counting twice.
+- **Per-day series cover complete UTC days only**, as elsewhere on the site; the
+  running total includes today.
+- **No checkpoint, no scan.** Until `npm run backfill:8004` has run, the source
+  fails with a clear message and the other collectors carry on. Guessing a start
+  block would publish a wrong total.
+- **Endpoints.** PublicNode serves only about the last 10,000 blocks of logs, so
+  history goes through MEV Blocker, then Tenderly, with retries, backoff and
+  range halving. A dry run took about six minutes and found 66,088 identities,
+  which matches the registry's sequential token ids.
+- **7702 and 4337 counters are browser-only** and never stored. EIP-7702 needs
+  full block bodies, so the first fill costs roughly 8 MB: newest first, two
+  requests at a time, paused while the tab is hidden, skipped under Save-Data.
+  They count use, not unique accounts.
+- **The threat panel is static** (`src/data/pqai-threat.json`) with a review
+  date. These are published estimates that change yearly, not a feed.
+
+**Interface**
+
+- **`pqai` is one metric group with two CROPS tags.** The badge is chosen per
+  metric by `cropsCategory()`: S for post-quantum, O for ERC-8004.
+- **`pq` rows share `roadmap_upgrades` but not CH 07.** `/roadmap` and the RSS
+  feed exclude the category, and re-seeding `db/roadmap.sql` leaves them alone.
+- **The EIP tracker is its own full-width band.** Inside the rail column it left
+  the other column empty for half the page.
+- **Command bar.** An eighth channel pushed SHARE, THEME and MANUAL off the edge
+  at 1280px. The home-only keys, inert on every other page, now hide there below
+  1536px. Key glyphs went from 700 to 800 weight after a swiss-theme contrast
+  reading of 4.42; thresholds are unchanged.
+- **`/api/pqai`** was not in the brief. It gives agents the rail, EIP statuses
+  and threat figures that `/api/latest` cannot carry.

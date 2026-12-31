@@ -100,6 +100,14 @@ export const ROUTES: RouteMeta[] = [
     'roadmap',
   ),
   route(
+    '/pqai',
+    'PQAI',
+    '08',
+    'new keys, new actors',
+    'Post-quantum readiness and onchain agent identity on Ethereum: validators still on BLS signatures, the protocol work that replaces them, live EIP-7702 and ERC-4337 use, and ERC-8004 agent registrations. No prices, no payment volume.',
+    'pqai',
+  ),
+  route(
     '/about',
     'ABOUT',
     'A',

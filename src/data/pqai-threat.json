@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-30",
+  "figures": [
+    {
+      "value": "28 to 49%",
+      "label": "chance of a cryptographically relevant quantum computer within 10 years",
+      "note": "Average expert estimate, from the pessimistic to the optimistic reading of the same survey.",
+      "source": "Global Risk Institute, Quantum Threat Timeline",
+      "year": "2025",
+      "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/"
+    },
+    {
+      "value": "~1,200",
+      "label": "logical qubits to break 256-bit elliptic curves",
+      "note": "An upper estimate, alongside up to 90 million Toffoli gates. Logical qubits are error-corrected; each one takes many physical qubits.",
+      "source": "Google Quantum AI, ePrint 2026/625",
+      "year": "Mar 2026",
+      "url": "https://eprint.iacr.org/2026/625"
+    },
+    {
+      "value": "3 final",
+      "label": "post-quantum standards: FIPS 203, 204 and 205",
+      "note": "FIPS 206 (Falcon) is still a draft.",
+      "source": "NIST CSRC",
+      "year": "Aug 2024",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    }
+  ]
+}

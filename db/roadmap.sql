@@ -14,7 +14,8 @@
 -- research direction (no codename, no date).
 
 DELETE FROM roadmap_eips;
-DELETE FROM roadmap_upgrades;
+-- the PQAI rail (category 'pq') shares this table but is seeded by db/pqai.sql
+DELETE FROM roadmap_upgrades WHERE category IS NULL OR category <> 'pq';
 
 INSERT OR REPLACE INTO roadmap_upgrades
   (id, name, codename, status, category, sort, target_label, date_locked, activation_date,

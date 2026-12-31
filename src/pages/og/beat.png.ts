@@ -19,6 +19,7 @@ import { OG_FALLBACK_PNG, OG_FALLBACK_PNG_DARK } from '../../lib/og-fallback';
 import { resolveTheme } from '../../lib/og-card.mjs';
 import { SNAPSHOT_KEY, type Snapshot } from '../../../worker/snapshot.ts';
 import { kpiValue } from '../../lib/format';
+import { cropsCategory } from '../../lib/metrics';
 import { slotClock } from '../../lib/clock';
 
 export const prerender = false;
@@ -76,7 +77,7 @@ export const GET: APIRoute = async ({ locals, url }) => {
       value,
       suffix,
       label,
-      letter: CROPS_LETTER[metric.category],
+      letter: CROPS_LETTER[cropsCategory(metric)],
       slot: slotClock(Date.now()).slot,
       asOf: snapshot?.generated_at?.slice(0, 10) ?? null,
       theme,

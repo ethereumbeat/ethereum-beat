@@ -5,10 +5,13 @@ import { ultrasound } from './sources/ultrasound.ts';
 import { defillama } from './sources/defillama.ts';
 import { beaconchain } from './sources/beaconchain.ts';
 import { uptime } from './sources/uptime.ts';
+import { eips } from './sources/eips.ts';
+import { erc8004 } from './sources/erc8004.ts';
 import { buildSnapshot, SNAPSHOT_KEY } from './snapshot.ts';
 import { maybeAlert, recordRun } from './alert.ts';
 
-const SOURCES: Source[] = [growthepie, beacon, ultrasound, defillama, beaconchain, uptime];
+// erc8004 goes last: a catch-up run makes many requests, and must not starve the rest
+const SOURCES: Source[] = [growthepie, beacon, ultrasound, defillama, beaconchain, uptime, eips, erc8004];
 
 /** The daily cron only needs to top up recent history; seeding owns the past. */
 const COLLECT_WINDOW_DAYS = 120;
@@ -35,6 +38,7 @@ export async function runCollector(env: Env): Promise<CollectReport> {
     try {
       const rows = (await source.fetchDaily(env)).filter((r) => r.date >= cutoff);
       await upsertRows(env.DB, rows);
+      await source.commit?.(env);
       report.ok.push(source.name);
       report.rows += rows.length;
     } catch (err) {

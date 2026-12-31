@@ -9,8 +9,10 @@
     "preview": "wrangler dev",
     "deploy": "astro build && wrangler deploy",
     "seed": "node --experimental-strip-types scripts/seed.ts",
+    "backfill:8004": "node --experimental-strip-types scripts/backfill-8004.ts",
     "check": "astro check",
-    "test:broadcast": "node --experimental-strip-types scripts/test-broadcast.ts"
+    "test:broadcast": "node --experimental-strip-types scripts/test-broadcast.ts",
+    "test:pqai": "node --experimental-strip-types scripts/test-pqai.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.5.0",

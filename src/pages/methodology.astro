@@ -38,8 +38,24 @@ const faqs: { q: string; a: string }[] = [
     a: 'Blobs are the data-availability mechanism (EIP-4844) that lets Ethereum layer-2 rollups post their data cheaply to layer 1. Each block carries a number of blobs against a protocol target. The Blobs channel shows blob cells filling live per block, the blob base fee, and the daily blob count.',
   },
   {
+    q: 'How is Ethereum’s post-quantum readiness measured?',
+    a: 'Two counts. The first is active validators, all of which sign with BLS, a scheme a large enough quantum computer could break; it is read daily from the Beacon API by summing one slot’s committees, which is accurate to within 31 validators. The second is the share of them with a registered post-quantum key, which is zero because no mainnet registry exists yet. The plan and the EIP statuses beside them are targets, not locked dates. The figures on when quantum computers might matter are published estimates, reviewed by hand and shown with their source and year.',
+  },
+  {
+    q: 'What do the EIP-7702 and ERC-4337 counters show?',
+    a: 'They show how often accounts used programmable signing in the last 64 blocks: authorization entries in type 4 transactions, and user operations from the ERC-4337 EntryPoint v0.7 and v0.8. Your browser counts them live from public RPC endpoints and nothing is stored. They measure use, not unique accounts, and using either does not make an account post-quantum. It means the account can change how it signs.',
+  },
+  {
+    q: 'What does the count of AI agents on Ethereum mean?',
+    a: 'It counts identities minted in the ERC-8004 registry on Ethereum mainnet, read from the contract’s own logs since it was deployed in January 2026. These are registered identities, not proof of working agents. Anyone can mint them in bulk, and independent studies of the registry have found that batch-minted placeholders dominate. Daily figures cover complete UTC days; feedback counts every event the reputation registry logs. ERC-8004 also runs on other chains, which growthepie tracks and this count leaves out.',
+  },
+  {
+    q: 'What does the PQAI channel leave out, and why?',
+    a: 'Two things are left out on purpose. The first is how much ETH sits in accounts exposed to a quantum attack: a headline sum turns a security question into a price story and marks targets, while the protocol’s job is to move every key whatever it holds. The second is agent payment volume, such as x402: it measures money moving, not whether the network is healthy, and it is easy to inflate. The share of accounts whose public key is already exposed would be a fair non-financial measure, but it needs an index of the full chain state, so it is deferred.',
+  },
+  {
     q: 'Where does Ethereum Beat get its data, and how is it collected?',
-    a: 'Live per-slot values (block height, base fee, gas, blobs) come from public Ethereum RPC and Beacon endpoints, polled client-side once per slot. Daily series (activity, staking, value secured, blobs, node geography) come from open sources — growthepie (CC BY 4.0), the standard Beacon API, ultrasound.money, DefiLlama, ethernodes and public RPCs — collected once a day and stored in a small database. Every source is credited on the About page and in the footer, and the full time series is available from the open /api/snapshot and /api/metric endpoints.',
+    a: 'Live per-slot values (block height, base fee, gas, blobs) come from public Ethereum RPC and Beacon endpoints, polled client-side once per slot. Daily series (activity, staking, value secured, blobs, node geography) come from open sources — growthepie (CC BY 4.0), the standard Beacon API, ultrasound.money, DefiLlama, ethernodes, the ERC-8004 registry and public RPCs — collected once a day and stored in a small database. Every source is credited on the About page and in the footer, and the full time series is available from the open /api/snapshot and /api/metric endpoints.',
   },
 ];
 

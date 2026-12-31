@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS roadmap_upgrades (
   name TEXT NOT NULL,               -- display: Fusaka, Glamsterdam, Hegotá
   codename TEXT,                    -- "Fulu + Osaka" (decoration; may be null)
   status TEXT NOT NULL,             -- live | scheduled | testnet | devnet | planning | research
-  category TEXT,                    -- upgrade | horizon (long-range research; migration 008)
+  category TEXT,                    -- upgrade | horizon (migration 008) | pq (the PQAI rail, CH 08)
   sort INTEGER NOT NULL DEFAULT 0,  -- timeline order (near-term low → horizon high)
   target_label TEXT,                -- human window: "Dec 2025 · live", "H2 2026 target"
   date_locked INTEGER NOT NULL DEFAULT 0, -- 1 ONLY when a mainnet date is actually fixed
@@ -76,4 +76,17 @@ CREATE TABLE IF NOT EXISTS roadmap_eips (
   phase TEXT,                       -- Verge | Purge — horizon grouping; NULL otherwise (migration 008)
   sort INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (upgrade_id, eip)
+);
+
+-- ── PQAI channel (CH 08): the post-quantum EIP tracker (migration 009).
+--    status + updated_at are refreshed daily from ethereum/EIPs; title, layer and
+--    summary are editorial and never overwritten. The channel's rail lives in
+--    roadmap_upgrades under category 'pq'. ──
+CREATE TABLE IF NOT EXISTS pq_eips (
+  eip INTEGER PRIMARY KEY,
+  title TEXT,
+  status TEXT,                      -- Draft | Review | Last Call | Final | Stagnant | Withdrawn | Living
+  layer TEXT,                       -- EL | CL | EL+CL
+  summary TEXT,                     -- one plain-language line (editorial, non-financial)
+  updated_at TEXT                   -- ISO-8601, last successful status check
 );

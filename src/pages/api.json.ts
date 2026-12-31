@@ -71,6 +71,15 @@ export const GET: APIRoute = (ctx) =>
             '{ generated_at, upgrades: [{ id, name, codename, status, target_label, date_locked, activation_date, summary, significance, crops, meta_eip_url, source_name, source_url, eips: [{ eip, title, inclusion, summary, crops }] }] }',
           cacheControl: 'public, s-maxage=3600, max-age=300',
         },
+        {
+          path: '/api/pqai',
+          method: 'GET',
+          description:
+            "The PQAI channel's text data: the post-quantum protocol rail (every row a target, not a locked date), the tracked EIPs with statuses refreshed daily from ethereum/EIPs, and hand-reviewed threat figures with source and year. Its numbers are in /api/snapshot (pq_*, ai_8004_*). Non-financial.",
+          response:
+            '{ rail: [{ id, name, codename, status, target_label, date_locked, summary, significance, source_name, source_url }], devnets: [same], eips: [{ eip, title, status, layer, summary, updated_at }], threat: { as_of, figures: [{ value, label, note, source, year, url }] } }',
+          cacheControl: 'public, s-maxage=3600, max-age=300',
+        },
       ],
       metrics,
     };
