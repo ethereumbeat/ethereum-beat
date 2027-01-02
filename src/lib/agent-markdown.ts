@@ -35,11 +35,11 @@ export const MARKDOWN_PATHS = [
 /**
  * The real data sources (mirrors src/lib/sources.ts + the /about credit line).
  * Blobscan is intentionally absent — its daily-stats route was superseded by
- * growthepie / the Beacon API (see DECISIONS). growthepie's licence is the one
- * published licence; the rest are "under the source's own terms".
+ * growthepie / the Beacon API (see DECISIONS). All are "under the source's own
+ * terms"; growthepie publishes its terms, so they are linked.
  */
 const DATA_SOURCES: { name: string; url: string; license?: string }[] = [
-  { name: 'growthepie', url: 'https://www.growthepie.com/', license: 'CC BY 4.0' },
+  { name: 'growthepie', url: 'https://www.growthepie.com/', license: 'terms: https://www.growthepie.com/data-terms' },
   { name: 'Beacon API (PublicNode)', url: 'https://publicnode.com' },
   { name: 'ethernodes.org', url: 'https://ethernodes.org' },
   { name: 'beaconcha.in', url: 'https://beaconcha.in' },
@@ -49,7 +49,7 @@ const DATA_SOURCES: { name: string; url: string; license?: string }[] = [
 
 function sourcesBlock(): string {
   const lines = DATA_SOURCES.map((s) => `- ${s.name} — ${s.url}${s.license ? ` (${s.license})` : ''}`);
-  return ['## Sources', '', "Data under each source's terms; growthepie data is CC BY 4.0.", ...lines].join('\n');
+  return ['## Sources', '', "Data under each source's terms and any dataset-specific notices.", ...lines].join('\n');
 }
 
 function apiBlock(origin: string): string {

@@ -37,5 +37,5 @@ Use `finished_at` / `is_stale` to judge freshness.
 Scope: Ethereum protocol health only — censorship resistance, open source, privacy,
 security (CROPS). No prices, no market data.
 
-Sources: growthepie (CC BY 4.0), Beacon API (PublicNode), ethernodes, beaconcha.in,
+Sources: growthepie (https://www.growthepie.com/data-terms), Beacon API (PublicNode), ethernodes, beaconcha.in,
 DefiLlama, ultrasound. Data under each source's terms.

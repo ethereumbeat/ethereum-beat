@@ -210,8 +210,8 @@ Browse all of them, with copy-paste snippets, at
 
 Displayed data comes from third-party sources under their own terms:
 
-- **[growthepie](https://www.growthepie.com)** — CC BY 4.0, attribution
-  required and given (in the UI footer, detail views and /about).
+- **[growthepie](https://www.growthepie.com)** — [Data and API Terms](https://www.growthepie.com/data-terms),
+  attribution required and given (in the UI footer, detail views and /about).
 - **[ethernodes.org](https://ethernodes.org)** (bitfly explorer gmbh) — node
   country and client aggregates, baked at build time with a visible date
   stamp; attribution required and given.

@@ -72,7 +72,6 @@ export default function PulseOverlay({
   const valMaxRem =
     valChars <= 5 ? 6 : valChars <= 7 ? 5 : valChars <= 9 ? 4 : valChars <= 11 ? 3.3 : 2.8;
   const principle = principleFor(metric.category);
-  const licence = metric.source_name === 'growthepie' ? ' · CC BY 4.0' : '';
 
   // play the close animation, then hand off to the real close (history/nav).
   // reduced motion closes instantly.
@@ -302,7 +301,14 @@ export default function PulseOverlay({
             <a href={metric.source_url} className="underline hover:font-bold text-[color:var(--ink)]">
               {metric.source_name}
             </a>
-            {licence}
+            {metric.source_name === 'growthepie' && (
+              <>
+                {' · '}
+                <a href="https://www.growthepie.com/data-terms" className="underline">
+                  data terms
+                </a>
+              </>
+            )}
           </p>
         </div>
       </div>

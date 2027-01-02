@@ -6,7 +6,7 @@ export const prerender = false;
 /**
  * Channel 6's board: a compact per-chain activity summary built from
  * growthepie fundamentals (fetched server-side, edge-cached 1h so the
- * 4MB source is never shipped to a browser). CC BY 4.0, credited in-UI.
+ * 4MB source is never shipped to a browser). Terms: growthepie.com/data-terms; credited in-UI.
  */
 
 const HEADERS = {
