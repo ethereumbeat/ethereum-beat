@@ -2106,3 +2106,11 @@ Post-quantum readiness and onchain agent identity, shown as protocol health
   reading of 4.42; thresholds are unchanged.
 - **`/api/pqai`** was not in the brief. It gives agents the rail, EIP statuses
   and threat figures that `/api/latest` cannot carry.
+
+## growthepie licence wording (2 Jan 2027)
+
+- **The site no longer states CC BY 4.0 for growthepie data.** Their terms
+  (https://www.growthepie.com/data-terms, updated 24 Dec 2026) default to CC BY-NC 4.0 unless a more specific
+  notice applies. The site now credits the source and links the terms. Earlier
+  CC BY 4.0 entries above are history and no longer apply.
+- Commercial use needs growthepie's written permission.

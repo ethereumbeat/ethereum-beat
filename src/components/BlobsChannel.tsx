@@ -47,7 +47,7 @@ function DailyBlobsChart() {
         <path d={d} fill="none" stroke="var(--ink)" strokeWidth="1.5" />
         <circle cx={W} cy={H - 6 - ((values[values.length - 1]! - min) / span) * (H - 12)} r="3" fill="var(--accent)" />
       </svg>
-      <p className="micro mt-1 text-[color:var(--ink-faint)]">GROWTHEPIE · CC BY 4.0</p>
+      <p className="micro mt-1 text-[color:var(--ink-faint)]"><a href="https://www.growthepie.com/data-terms" className="underline">GROWTHEPIE · DATA TERMS</a></p>
     </div>
   );
 }

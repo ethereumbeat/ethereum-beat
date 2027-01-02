@@ -12,7 +12,7 @@ export const prerender = false;
  * channel digest (buildDigest, worker/broadcast/digest.ts) plus roadmap status
  * flips (roadmap_upgrades). Non-financial only — no price / TVL / market
  * framing. Built from snapshot:latest / D1 at request time; zero paid services.
- * Data-derived items carry the growthepie CC BY 4.0 attribution. NOT in the
+ * Data-derived items carry the growthepie attribution. NOT in the
  * sitemap — audit-meta crawls the sitemap and would run HTML checks on it.
  */
 
@@ -85,7 +85,7 @@ export const GET: APIRoute = (ctx) =>
       guid: `${origin}/#vitals-${digest.date}`,
       pubDate: rfc822(snap.generated_at),
       description:
-        `${digest.text}\n\nData: multiple open sources including growthepie (CC BY 4.0). ` +
+        `${digest.text}\n\nData: multiple open sources including growthepie (terms: https://www.growthepie.com/data-terms). ` +
         `Live values update every 12-second slot.`,
     });
 

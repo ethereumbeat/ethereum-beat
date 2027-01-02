@@ -95,7 +95,7 @@ export function buildLlmsText(origin: string, rows: MetaRow[], full: boolean): s
       sources.set(m.source_name, { url: m.source_url, license: licenseFor(m.source_name, m.source_url) });
   }
   for (const [name, s] of sources) {
-    const lic = s.license.includes('creativecommons') ? 'CC BY 4.0, attribution required and given' : `source's own terms (${s.license})`;
+    const lic = s.license.includes('growthepie.com/data-terms') ? `attributed; see the Data and API Terms (${s.license}) and any dataset-specific notices` : `source's own terms (${s.license})`;
     push(`- ${name} (${s.url}) — ${lic}`);
   }
   push(

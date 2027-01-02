@@ -4,7 +4,7 @@ import { fetchJson, todayUtc, type Row, type Source } from './types.ts';
  * growthepie is the backbone: one fundamentals call covers five combined
  * metrics, master.json gives the L2 count and da_fundamentals the blob count.
  * Three requests per day, well inside their max 10/min guidance.
- * Data: growthepie.com, CC BY 4.0 — attribution kept in metric_meta and /about.
+ * Data: growthepie.com, terms at growthepie.com/data-terms; attribution kept in metric_meta and /about.
  */
 
 interface GtpRow {

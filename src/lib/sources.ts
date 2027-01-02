@@ -45,14 +45,14 @@ export const PQAI_SOURCES: SourceRef[] = [
   { name: 'NIST CSRC', url: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
   { name: 'Global Risk Institute', url: 'https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/' },
   { name: 'Google Quantum AI', url: 'https://eprint.iacr.org/2026/625' },
-  { name: 'growthepie (CC BY 4.0)', url: 'https://www.growthepie.com/quick-bites/eip-8004' },
+  { name: 'growthepie', url: 'https://www.growthepie.com/quick-bites/eip-8004' },
 ];
 
 /** licences of the underlying sources, for Dataset JSON-LD and llms.txt;
  *  sources without a published data licence fall back to their own URL
  *  (data under the source's terms) */
 export const SOURCE_LICENSES: Record<string, string> = {
-  growthepie: 'https://creativecommons.org/licenses/by/4.0/',
+  growthepie: 'https://www.growthepie.com/data-terms',
 };
 
 export function licenseFor(sourceName: string, sourceUrl: string): string {

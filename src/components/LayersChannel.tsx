@@ -152,7 +152,7 @@ export default function LayersChannel() {
           title="Layers"
           text={[
             'Layer 2 networks execute transactions cheaply and post their data back to Ethereum, inheriting its security. The board ranks every tracked chain by yesterday’s transactions.',
-            'The gauge shows how much of the whole economy already lives on layer 2. Data: growthepie (CC BY 4.0).',
+            'The gauge shows how much of the whole economy already lives on layer 2. Data: growthepie, under its Data and API Terms.',
           ]}
         />
         <ShareButton
@@ -222,7 +222,7 @@ export default function LayersChannel() {
                 </div>
               ))}
           </div>
-          <p className="micro text-[color:var(--ink-faint)]">GROWTHEPIE · CC BY 4.0</p>
+          <p className="micro text-[color:var(--ink-faint)]"><a href="https://www.growthepie.com/data-terms" className="underline">GROWTHEPIE · DATA TERMS</a></p>
         </div>
       </div>
     </div>

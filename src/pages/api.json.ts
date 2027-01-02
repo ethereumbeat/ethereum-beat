@@ -36,7 +36,7 @@ export const GET: APIRoute = (ctx) =>
       base: origin,
       cors: '*',
       updateCadence: 'daily 06:00 UTC',
-      license: 'Per source; growthepie series are CC BY 4.0 (attribution given). See /about and /llms.txt.',
+      license: 'Per source; growthepie series are credited and subject to https://www.growthepie.com/data-terms. See /about and /llms.txt.',
       docs: `${origin}/llms.txt`,
       endpoints: [
         {
